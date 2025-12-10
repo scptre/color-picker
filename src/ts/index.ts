@@ -222,6 +222,8 @@ export default class ColorPicker {
   public static colorNames = colorNames;
   public static colorPickerLabels = colorPickerLabels;
 
+  
+  hiding: boolean = false;
   id: number;
   input: HTMLInputElement;
   color: Color;
@@ -1310,7 +1312,7 @@ export default class ColorPicker {
    */
   hide(focusPrevented?: boolean) {
     /* istanbul ignore next @preserve */
-    if (!this.isOpen) return;
+    if (!this.isOpen || this._hiding) return;
     const {
       pickerToggle,
       menuToggle,
@@ -1329,6 +1331,7 @@ export default class ColorPicker {
 
     /* istanbul ignore else @preserve */
     if (openDropdown) {
+      this.hiding = true;
       removeClass(openDropdown, "show");
       setAttribute(relatedBtn, ariaExpanded, "false");
       setTimeout(() => {
@@ -1339,6 +1342,7 @@ export default class ColorPicker {
           toggleEventsOnShown(this);
           this.isOpen = false;
         }
+        this.hiding = false;
       }, animationDuration);
     }
 
